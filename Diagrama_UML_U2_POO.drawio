@@ -1,0 +1,73 @@
+<mxfile host="65bd71144e">
+    <diagram id="uml-u2-poo" name="Diagrama UML Unidad 2">
+        <mxGraphModel dx="1776" dy="724" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="750" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="orden-trabajo" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;OrdenTrabajo&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- numeroOrden: String&lt;br/&gt;- cliente: String&lt;br/&gt;- lineas: List&amp;lt;LineaOrden&amp;gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ OrdenTrabajo(numeroOrden: String, cliente: String)&lt;br/&gt;+ agregarServicio(servicio: Facturable, cantidad: int): void&lt;br/&gt;+ calcularTotal(): double&lt;br/&gt;+ mostrarOrden(): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#2D1EFC;strokeColor=#6c8ebf;" parent="1" vertex="1">
+                    <mxGeometry x="30" y="40" width="310" height="175" as="geometry"/>
+                </mxCell>
+                <mxCell id="linea-orden" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;LineaOrden&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- servicio: Facturable&lt;br/&gt;- cantidad: int&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ LineaOrden(servicio: Facturable, cantidad: int)&lt;br/&gt;+ calcularSubtotal(): double&lt;br/&gt;+ obtenerLinea(): String&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#21C9FC;strokeColor=#6c8ebf;" parent="1" vertex="1">
+                    <mxGeometry x="450" y="50" width="270" height="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="facturable" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;br/&gt;&lt;b&gt;Facturable&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ calcularCosto(): double&lt;br/&gt;+ obtenerResumen(): String&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#008a00;strokeColor=#005700;fontColor=#ffffff;" parent="1" vertex="1">
+                    <mxGeometry x="830" y="65" width="240" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="servicio-base" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&lt;br&gt;&lt;i&gt;&lt;b&gt;ServicioBase&lt;/b&gt;&lt;/i&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;# codigo: String&lt;br&gt;# descripcion: String&lt;br&gt;# tarifaBase: double&lt;/p&gt;&lt;hr size=&quot;1&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ ServicioBase(codigo: String, descripcion: String, tarifaBase: double)&lt;br&gt;+ getCodigo(): String&lt;br&gt;+ obtenerResumen(): String&lt;br&gt;&lt;i&gt;+ calcularCosto(): double&lt;/i&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#FFF06E;strokeColor=#000000;fontColor=#151414;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="255" width="380" height="180" as="geometry"/>
+                </mxCell>
+                <mxCell id="servicio-preventivo" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;ServicioPreventivo&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- recargoInsumos: double&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ ServicioPreventivo(codigo: String, descripcion: String, tarifaBase: double, recargoInsumos: double)&lt;br/&gt;+ calcularCosto(): double&lt;br/&gt;+ obtenerResumen(): String&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#F85543;strokeColor=#B84848;gradientColor=#F85543;" parent="1" vertex="1">
+                    <mxGeometry x="510" y="515" width="360" height="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="servicio-correctivo" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;ServicioCorrectivo&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- horasManoObra: int&lt;br/&gt;- costoPorHora: double&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ ServicioCorrectivo(codigo: String, descripcion: String, tarifaBase: double, horasManoObra: int, costoPorHora: double)&lt;br/&gt;+ calcularCosto(): double&lt;br/&gt;+ obtenerResumen(): String&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#F85543;strokeColor=#b85450;" parent="1" vertex="1">
+                    <mxGeometry x="910" y="515" width="360" height="165" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel-composicion" value="" style="endArrow=none;html=1;rounded=0;startArrow=diamondThin;startFill=1;startSize=14;strokeWidth=1.5;" parent="1" source="orden-trabajo" target="linea-orden" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="mult-ot" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" parent="rel-composicion" vertex="1" connectable="0">
+                    <mxGeometry x="-0.75" y="-12" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="mult-lo-comp" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" parent="rel-composicion" vertex="1" connectable="0">
+                    <mxGeometry x="0.75" y="-12" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-agregacion" value="" style="endArrow=none;html=1;rounded=0;startArrow=diamondThin;startFill=0;startSize=14;strokeWidth=1.5;" parent="1" source="linea-orden" target="facturable" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="mult-lo-agreg" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" parent="rel-agregacion" vertex="1" connectable="0">
+                    <mxGeometry x="-0.75" y="-12" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="mult-fact" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" parent="rel-agregacion" vertex="1" connectable="0">
+                    <mxGeometry x="0.75" y="-12" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-realizacion" value="" style="endArrow=block;endFill=0;dashed=1;endSize=12;html=1;rounded=0;strokeWidth=1.5;" parent="1" source="servicio-base" target="facturable" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel-herencia-prev" value="" style="endArrow=block;endFill=0;dashed=0;endSize=12;html=1;rounded=0;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;" parent="1" source="servicio-preventivo" target="servicio-base" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="690" y="475"/>
+                            <mxPoint x="950" y="475"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="rel-herencia-corr" value="" style="endArrow=block;endFill=0;dashed=0;endSize=12;html=1;rounded=0;strokeWidth=1.5;edgeStyle=orthogonalEdgeStyle;" parent="1" source="servicio-correctivo" target="servicio-base" edge="1">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="1090" y="475"/>
+                            <mxPoint x="950" y="475"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
